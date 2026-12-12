@@ -1,0 +1,7 @@
+id,first_name,last_name,nation,base_skill,consistency,base_style,flying_bonus
+1,Stefan,Kraft,Austria,1.06,0.020,19.1,0.02
+2,Ryoyu,Kobayashi,Japan,1.05,0.025,18.9,0.01
+3,Domen,Prevc,Slovenia,1.01,0.045,17.8,0.04
+4,Pawel,Wasek,Poland,0.98,0.030,17.9,-0.01
+5,Kamil,Stoch,Poland,0.97,0.035,18.5,0.00
+6,Alex,Insam,Italy,0.93,0.040,17.2,-0.02

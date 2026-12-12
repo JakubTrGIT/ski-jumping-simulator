@@ -3,5 +3,7 @@ project(SkiJumpingSimulator)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(ski_sim src/main.cpp)
+add_executable(ski_sim 
+src/main.cpp
+src/csv_loader.cpp)
 target_include_directories(ski_sim PRIVATE include)

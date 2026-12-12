@@ -27,7 +27,27 @@ struct Competition {
     bool is_four_hills = false;
 };
 
-//DOROBIĆ!!
-// struct Athlete {} 
-// struct JumpResult {}
+
+struct Athlete {
+    int id = 0;
+    std::string first_name;
+    std::string last_name;
+    std::string nation;
+    double base_skill = 1.0;
+    double consistency = 0.0;
+    double base_style = 17.5;
+    double flying_bonus = 0.0;
+    double current_form = 0.0;
+    int world_cup_points = 0;
+} ;
+
+
+struct JumpResult {
+    int athlete_id = 0;
+    double distance = 0.0;
+    double wind_speed = 0.0;
+    double wind_points = 0.0;
+    double style_points = 0.0;
+    double total_points = 0.0;
+};
 
