@@ -1,0 +1,18 @@
+﻿id,name,nation,hill_type,k_point,hill_size,points_per_meter,wind_factor_head,wind_factor_tail
+1,Lillehammer,Norway,large,123,140,1.80,9.9,14.85
+2,Ruka,Finland,large,120,142,1.80,11.7,17.55
+3,Wisla,Poland,large,120,134,1.80,10.8,16.2
+4,Titisee-Neustadt,Germany,large,125,142,1.80,10.8,16.2
+5,Engelberg,Switzerland,large,125,140,1.80,10.44,15.66
+6,Oberstdorf,Germany,large,120,137,1.80,10.8,16.2
+7,Garmisch-Partenkirchen,Germany,large,125,142,1.80,10.44,15.66
+8,Innsbruck,Austria,large,120,128,1.80,9.9,14.85
+9,Bischofshofen,Austria,large,125,142,1.80,10.8,16.2
+10,Zakopane,Poland,large,125,140,1.80,10.8,16.2
+11,Sapporo,Japan,large,123,137,1.80,10.8,16.2
+12,Willingen,Germany,large,130,147,1.80,11.7,17.55
+13,Lake Placid,USA,large,115,128,1.80,8.46,12.69
+14,Lahti,Finland,normal,90,100,2.00,8,12
+15,Vikersund,Norway,flying,200,240,1.20,14.4,21.6
+16,Oslo,Norway,large,120,134,1.80,9.9,14.85
+17,Planica,Slovenia,flying,200,240,1.20,14.4,21.6
