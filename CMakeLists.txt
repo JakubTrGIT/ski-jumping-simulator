@@ -8,5 +8,6 @@ src/main.cpp
 src/csv_loader.cpp
 src/jump_simulator.cpp
 src/competition_simulator.cpp
-src/season_simulator.cpp)
+src/season_simulator.cpp
+src/monte_carlo.cpp)
 target_include_directories(ski_sim PRIVATE include)
