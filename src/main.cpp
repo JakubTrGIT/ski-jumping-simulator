@@ -5,6 +5,7 @@
 #include "csv_loader.hpp"
 #include "jump_simulator.hpp"
 #include "competition_simulator.hpp"
+#include "season_simulator.hpp"
 
 
 int main() {
@@ -14,23 +15,24 @@ int main() {
         auto athletes = load_athletes("data/athletes.csv");
 
         std::mt19937 rng(std::random_device{}());
-        const Hill& test_hill = hills[0];
+        
 
-        auto comp_results = simulate_competition(athletes, test_hill, rng);
+        auto standings = simulate_season(athletes, hills, calendar, rng);
 
-        std::cout << "Wyniki konkursu - " << test_hill.name << ":\n";
-        for (const auto& r : comp_results) {
+
+        std::cout << "Klasyfikacja generalna PS (" << calendar.size() << " konkursow):\n";
+        for (const auto& s : standings) {
             std::string name;
             for (const auto& a : athletes) {
-                if (a.id == r.athlete_id) {
+                if (a.id == s.athlete_id) {
                     name = a.last_name;
                     break;
                 }
             }
-            std::cout << r.rank << ". " << name
-                    << " | " << r.jump1_distance << " m / " << r.jump2_distance << " m"
-                    << " | " << r.total_points << " pkt"
-                    << " | +" << r.world_cup_points << " PS\n";
+            std::cout << s.rank << ". " << name
+                      << " | " << s.total_points << " pkt"
+                      << " | Zwyciestwa: " << s.wins
+                      << " | Podia: " << s.podiums << "\n";
         }
 
     } catch (const std::exception& e) {
