@@ -1,0 +1,66 @@
+id,first_name,last_name,nation,base_skill,consistency,base_style,flying_bonus
+1,Stephan,Embacher,AUT,0.9832,0.0391,17.71,0.005
+2,Ryoyu,Kobayashi,JPN,0.9699,0.0372,17.99,0.005
+3,Jan,Hoerl,AUT,0.9694,0.0352,18.07,-0.0125
+4,Domen,Prevc,SLO,0.9674,0.0438,18.42,0.005
+5,Anze,Lanisek,SLO,0.9656,0.0358,17.94,0.005
+6,Daniel,Tschofenig,AUT,0.9633,0.0354,18.12,-0.025
+7,Ren,Nikaido,JPN,0.9627,0.0358,17.87,-0.025
+8,Maximilian,Ortner,AUT,0.9602,0.0367,17.58,-0.0175
+9,Marius,Lindvik,NOR,0.9572,0.0383,17.62,0.0175
+10,Kristoffer Eriksen,Sundal,NOR,0.949,0.0343,17.59,-0.025
+11,Raffael,Zimmermann,AUT,0.9468,0.0388,17.2,0.0
+12,Isak Andreas,Langmo,NOR,0.9449,0.0395,17.36,0.0175
+13,Philipp,Raimund,GER,0.9383,0.039,17.73,-0.025
+14,Manuel,Fettner,AUT,0.9378,0.0355,17.6,-0.0244
+15,Gregor,Deschwanden,SUI,0.9375,0.0358,17.61,0.0029
+16,Stefan,Kraft,AUT,0.9374,0.0325,17.83,-0.025
+17,Naoki,Nakamura,JPN,0.9374,0.0401,17.53,0.035
+18,Halvor Egner,Granerud,NOR,0.9363,0.0369,17.4,-0.025
+19,Michael,Hayboeck,AUT,0.9346,0.0361,17.56,0.035
+20,Johann Andre,Forfang,NOR,0.9342,0.0392,17.74,0.035
+21,Sandro,Hauswirth,SUI,0.9342,0.0377,17.3,0.0175
+22,Clemens,Aigner,AUT,0.9325,0.0371,17.27,0.0
+23,Kacper,Tomasiak,POL,0.932,0.0366,17.48,0.0
+24,Pius,Paschke,GER,0.9313,0.0362,17.54,-0.025
+25,Andreas,Wellinger,GER,0.9291,0.0376,17.59,0.035
+26,Artti,Aigro,EST,0.9257,0.0352,17.32,0.0086
+27,Jonas,Schuster,AUT,0.9256,0.0343,17.43,0.0175
+28,Antti,Aalto,FIN,0.9253,0.0386,17.43,0.035
+29,Valentin,Foubert,FRA,0.9248,0.038,17.45,0.005
+30,Timi,Zajc,SLO,0.9245,0.0384,17.49,0.005
+31,Felix,Hoffmann,GER,0.9243,0.0392,17.59,-0.025
+32,Svyatoslav,Nazarenko,KAZ,0.9238,0.0388,17.4,0.0
+33,Vladimir,Zografski,BUL,0.9236,0.0368,17.46,-0.025
+34,Tomofumi,Naito,JPN,0.9235,0.0375,17.4,0.0175
+35,Pawel,Wasek,POL,0.921,0.0357,17.39,0.0185
+36,Benjamin,Oestvold,NOR,0.9209,0.0398,17.36,-0.0125
+37,Kamil,Stoch,POL,0.9209,0.0344,17.36,0.005
+38,Karl,Geiger,GER,0.9208,0.0381,17.48,0.035
+39,Remo,Imhof,SUI,0.9205,0.0388,17.2,0.0
+40,Jason,Colby,USA,0.9194,0.0361,17.3,0.0
+41,Markus,Mueller,AUT,0.9191,0.0318,17.33,0.0
+42,Kevin,Bickner,USA,0.9188,0.0388,17.31,0.005
+43,Qiwu,Song,CHN,0.9185,0.0388,17.43,0.0
+44,Niko,Kytosaho,FIN,0.918,0.039,17.41,-0.025
+45,Tate,Frantz,USA,0.9176,0.0355,17.31,0.0226
+46,Fredrik,Villumstad,NOR,0.9173,0.0315,17.31,-0.025
+47,Yukiya,Sato,JPN,0.9171,0.0361,17.31,0.005
+48,Felix,Trunz,SUI,0.9171,0.0342,17.3,0.0175
+49,Lovro,Kos,SLO,0.917,0.0432,17.3,0.0175
+50,Daniel Andrei,Cacina,ROU,0.9168,0.0388,17.3,0.0
+51,Roman,Koudelka,CZE,0.9164,0.0342,17.24,0.0
+52,Tarik,Vanwieren,CAN,0.916,0.0388,17.36,0.0
+53,Nurshat,Tursunzhanov,KAZ,0.9152,0.0388,17.28,0.0
+54,Ilya,Mizernykh,KAZ,0.9152,0.0362,17.31,-0.0125
+55,Markus,Eisenbichler,GER,0.9151,0.0406,17.27,0.0293
+56,Danil,Vassilyev,KAZ,0.915,0.037,17.24,0.0
+57,Piotr,Zyla,POL,0.9145,0.0404,17.32,0.005
+58,Aleksander,Zniszczol,POL,0.9144,0.0373,17.31,0.0325
+59,Henry,Loher,USA,0.9144,0.0388,17.2,0.0
+60,Sakutaro,Kobayashi,JPN,0.914,0.0367,17.26,0.0175
+61,Stephan,Leyhe,GER,0.914,0.0358,17.26,0.0
+62,Andrew,Urlaub,USA,0.9139,0.0362,17.26,0.0
+63,Robin,Pedersen,NOR,0.9138,0.0341,17.25,0.0
+64,Maciej,Kot,POL,0.9136,0.0338,17.29,0.005
+65,Yevhen,Marusiak,UKR,0.9136,0.038,17.3,0.005
