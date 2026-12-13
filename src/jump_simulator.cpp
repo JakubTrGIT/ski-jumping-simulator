@@ -33,13 +33,24 @@ JumpResult simulate_jump(const Athlete& athlete, const Hill& hill, double wind_s
 
     std::normal_distribution<double> skill_dist(effective_skill, athlete.consistency);
     double wind_distance_effect = (result.wind_speed * wind_factor) / hill.points_per_meter;
-    double raw_distance = hill.k_point * skill_dist(rng) + wind_distance_effect;
-    result.distance = std::max(hill.k_point * 0.5, round_to_half(raw_distance));
+    double reference_distance = hill.k_point + 0.35 * (hill.hill_size - hill.k_point);
+    double raw_distance = reference_distance * skill_dist(rng) + wind_distance_effect;
+    result.distance = std::clamp(round_to_half(raw_distance), hill.k_point * 0.5, round_to_half(hill.hill_size * 1.04));
 
     double k_base_points = (hill.hill_type == HillType::flying) ? 120.0 : 60.0;
     double distance_points = k_base_points + (result.distance - hill.k_point) * hill.points_per_meter;
 
-    std::normal_distribution<double> style_dist(athlete.base_style, 0.4);
+    double effective_style = athlete.base_style;
+
+    if (result.distance < hill.k_point) {
+        double short_ratio = (hill.k_point - result.distance) / hill.k_point;
+        effective_style -= short_ratio * 14.0;
+    } else if (result.distance > hill.hill_size) {
+        double over_ratio = (result.distance - hill.hill_size) / (hill.hill_size - hill.k_point);
+        effective_style -= over_ratio * 7.0;
+    }
+
+    std::normal_distribution<double> style_dist(effective_style, 0.4);
     std::array<double, 5> judges{};
 
     for (int i = 0; i < 5; ++i) {
