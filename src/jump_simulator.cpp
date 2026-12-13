@@ -1,0 +1,59 @@
+#include "jump_simulator.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+
+static double round_to_half(double value) {
+    return std::round(value * 2.0) / 2.0;
+}
+
+static double round_to_decimals(double value, int decimals) {
+    double factor = std::pow(10.0, decimals);
+    return std::round(value * factor) / factor;
+}
+
+double update_wind(double current_wind, double base_wind, std::mt19937& rng) {
+    std::normal_distribution<double> gust_dist(0.0, 0.25);
+    double next_wind = base_wind + 0.7 * (current_wind - base_wind) + gust_dist(rng);
+    return round_to_decimals(std::clamp(next_wind, -2.5, 2.5), 2);
+}
+
+JumpResult simulate_jump(const Athlete& athlete, const Hill& hill, double wind_speed, std::mt19937& rng) {
+    JumpResult result;
+    result.athlete_id = athlete.id;
+
+    result.wind_speed = wind_speed;
+    double wind_factor = (result.wind_speed >= 0.0) ? hill.wind_factor_head : hill.wind_factor_tail;
+    result.wind_points = round_to_decimals(-result.wind_speed * wind_factor, 1);
+
+    double effective_skill = athlete.base_skill + athlete.current_form;
+    if (hill.hill_type == HillType::flying) {
+        effective_skill += athlete.flying_bonus;
+    }
+
+    std::normal_distribution<double> skill_dist(effective_skill, athlete.consistency);
+    double wind_distance_effect = (result.wind_speed * wind_factor) / hill.points_per_meter;
+    double raw_distance = hill.k_point * skill_dist(rng) + wind_distance_effect;
+    result.distance = std::max(hill.k_point * 0.5, round_to_half(raw_distance));
+
+    double k_base_points = (hill.hill_type == HillType::flying) ? 120.0 : 60.0;
+    double distance_points = k_base_points + (result.distance - hill.k_point) * hill.points_per_meter;
+
+    std::normal_distribution<double> style_dist(athlete.base_style, 0.4);
+    std::array<double, 5> judges{};
+
+    for (int i = 0; i < 5; ++i) {
+        double score = round_to_half(style_dist(rng));
+        judges[i] = std::clamp(score, 0.0, 20.0);
+    }
+
+
+    std::sort(judges.begin(), judges.end());
+    result.style_points = judges[1] + judges[2] + judges[3];
+
+    
+    result.total_points = round_to_decimals(std::max(0.0, distance_points + result.wind_points + result.style_points), 1);
+
+    return result;
+
+}
