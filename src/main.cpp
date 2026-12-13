@@ -4,6 +4,7 @@
 #include "models.hpp"
 #include "csv_loader.hpp"
 #include "jump_simulator.hpp"
+#include "competition_simulator.hpp"
 
 
 int main() {
@@ -15,21 +16,23 @@ int main() {
         std::mt19937 rng(std::random_device{}());
         const Hill& test_hill = hills[0];
 
-        std::cout << "Test skokow na skoczni: " << test_hill.name << " (K-" << test_hill.k_point << ")\n";
-        std::normal_distribution<double> base_wind_dist(0.0, 0.7);
-        double base_wind = std::clamp(base_wind_dist(rng), -1.8, 1.8);
-        double current_wind = base_wind;
+        auto comp_results = simulate_competition(athletes, test_hill, rng);
 
-        for (const auto& athlete : athletes) {
-            current_wind = update_wind(current_wind, base_wind, rng);
-            JumpResult res = simulate_jump(athlete, test_hill, current_wind, rng);
-            std::cout << athlete.last_name
-            << " | dist: " << res.distance << " m"
-            << " | wind: " << res.wind_speed << "m/s (" << res.wind_points << " pkt)"
-            << " | style: " << res.style_points 
-            << " | total: " << res.total_points << " pkt\n";
-
+        std::cout << "Wyniki konkursu - " << test_hill.name << ":\n";
+        for (const auto& r : comp_results) {
+            std::string name;
+            for (const auto& a : athletes) {
+                if (a.id == r.athlete_id) {
+                    name = a.last_name;
+                    break;
+                }
+            }
+            std::cout << r.rank << ". " << name
+                    << " | " << r.jump1_distance << " m / " << r.jump2_distance << " m"
+                    << " | " << r.total_points << " pkt"
+                    << " | +" << r.world_cup_points << " PS\n";
         }
+
     } catch (const std::exception& e) {
         std::cerr << "Blad: " << e.what() << "\n";
         return 1;

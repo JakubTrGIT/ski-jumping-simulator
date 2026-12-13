@@ -1,0 +1,106 @@
+#include "competition_simulator.hpp"
+#include "jump_simulator.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <unordered_map>
+
+static const std::array<int, 30> FIS_POINTS = {
+    100, 80, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 
+    15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+};
+
+static double round_to_tenth(double value) {
+    return std::round(value * 10.0) / 10.0;
+}
+
+std::vector<CompetitionResult> simulate_competition (
+    const std::vector<Athlete>& athletes, 
+    const Hill& hill, 
+    std::mt19937& rng
+) {
+    std::unordered_map<int, const Athlete*> athlete_map;
+    for (const auto& a : athletes) {
+        athlete_map[a.id] = &a;
+    }
+
+    std::normal_distribution<double> base_wind_dist(0.0, 0.7);
+    double base_wind = std::clamp(base_wind_dist(rng), -1.8, 1.8);
+    double current_wind = base_wind;
+
+
+    //KWALIFIKACJE
+    size_t qual_limit = (hill.hill_type == HillType::flying) ? 40 : 50;
+    std::vector<const Athlete*> qualified;
+
+    if (athletes.size() <= qual_limit) {
+        for (const auto& a : athletes) {
+            qualified.push_back(&a);
+        }
+    } else {
+        std::vector<JumpResult> qual_jumps;
+        qual_jumps.reserve(athletes.size());
+        for (const auto& a : athletes) {
+            current_wind = update_wind(current_wind, base_wind, rng);
+            qual_jumps.push_back(simulate_jump(a, hill, current_wind, rng));
+        }
+        std::sort(qual_jumps.begin(), qual_jumps.end(), [](const JumpResult& a, const JumpResult& b){
+            return a.total_points > b.total_points;
+        });
+
+        for (size_t i = 0; i < qual_limit; ++i) {
+            qualified.push_back(athlete_map[qual_jumps[i].athlete_id]);
+        }   
+    }
+
+
+    // Pierwsza seria
+    std::vector<CompetitionResult> results;
+    results.reserve(qualified.size());
+
+    for (const Athlete* a : qualified) {
+        current_wind = update_wind(current_wind, base_wind, rng);
+        JumpResult j1 = simulate_jump(*a, hill, current_wind, rng);
+        CompetitionResult res;
+        res.athlete_id = a->id;
+        res.jump1_distance = j1.distance;
+        res.total_points = j1.total_points;
+        results.push_back(res);
+    }
+
+    std::sort(results.begin(), results.end(), [](const CompetitionResult& a, const CompetitionResult& b) {
+        return a.total_points > b.total_points;
+    });
+
+
+    //Druga seria
+    size_t final_count = std::min<size_t>(30, results.size());
+
+    for (int i = static_cast<int>(final_count) - 1; i >= 0; --i) {
+        const Athlete* a = athlete_map[results[i].athlete_id];
+        current_wind = update_wind(current_wind, base_wind, rng);
+        JumpResult j2 = simulate_jump(*a, hill, current_wind, rng);
+
+        results[i].jump2_distance = j2.distance;
+        results[i].total_points = round_to_tenth(results[i].total_points + j2.total_points);
+
+    }
+
+
+    std::sort(results.begin(), results.begin() + final_count, [](const CompetitionResult& a, const CompetitionResult& b) {
+        return a.total_points > b.total_points;
+    });
+
+    for (size_t i = 0; i < results.size(); ++i) {
+        results[i].rank = static_cast<int>(i + 1);
+        if (i < FIS_POINTS.size()) {
+            results[i].world_cup_points = FIS_POINTS[i];
+        }
+    }
+
+    return results;
+}
+
+    
+    
+    
