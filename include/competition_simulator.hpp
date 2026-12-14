@@ -13,5 +13,8 @@ struct CompetitionResult {
 };
 
 std::vector<CompetitionResult> simulate_competition(
-    const std::vector<Athlete>& athletes, const Hill& hill, std::mt19937& rng
+    const std::vector<Athlete>& athletes,
+    const Hill& hill,
+    std::mt19937& rng,
+    CompetitionSummary* summary = nullptr
 );

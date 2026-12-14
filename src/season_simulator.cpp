@@ -16,7 +16,8 @@ std::vector<SeasonStanding> simulate_season(
     const std::vector<Athlete>& athletes,
     const std::vector<Hill>& hills,
     const std::vector<Competition>& calendar,
-    std::mt19937& rng
+    std::mt19937& rng,
+    std::vector<CompetitionSummary>* sample_log
 ) {
     std::vector<Athlete> season_athletes = athletes;
     for (auto& a : season_athletes) {
@@ -35,13 +36,28 @@ std::vector<SeasonStanding> simulate_season(
         standings_map[a.id] = s;
     }
 
+    int comp_idx = 0;
     for (const auto& comp : calendar) {
         auto it = hill_map.find(comp.hill_id);
         if (it == hill_map.end()) {
             continue;
         }
+        ++comp_idx;
         const Hill& hill = *(it->second);
-        auto results = simulate_competition(season_athletes, hill, rng);
+
+        CompetitionSummary comp_summary;
+        comp_summary.comp_number = comp_idx;
+
+        auto results = simulate_competition(
+            season_athletes,
+            hill,
+            rng,
+            sample_log != nullptr ? &comp_summary : nullptr
+        );
+
+        if (sample_log != nullptr) {
+            sample_log->push_back(comp_summary);
+        }
 
         for (const auto& r : results) {
             auto& standing = standings_map[r.athlete_id];
@@ -74,5 +90,4 @@ std::vector<SeasonStanding> simulate_season(
     }
 
     return standings;
-
 }

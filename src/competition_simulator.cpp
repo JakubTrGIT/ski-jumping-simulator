@@ -17,7 +17,8 @@ static double round_to_tenth(double value) {
 std::vector<CompetitionResult> simulate_competition (
     const std::vector<Athlete>& athletes, 
     const Hill& hill, 
-    std::mt19937& rng
+    std::mt19937& rng,
+    CompetitionSummary* summary
 ) {
     std::unordered_map<int, const Athlete*> athlete_map;
     for (const auto& a : athletes) {
@@ -28,8 +29,7 @@ std::vector<CompetitionResult> simulate_competition (
     double base_wind = std::clamp(base_wind_dist(rng), -1.8, 1.8);
     double current_wind = base_wind;
 
-
-    //KWALIFIKACJE
+    // KWALIFIKACJE
     size_t qual_limit = (hill.hill_type == HillType::flying) ? 40 : 50;
     std::vector<const Athlete*> qualified;
 
@@ -53,7 +53,6 @@ std::vector<CompetitionResult> simulate_competition (
         }   
     }
 
-
     // Pierwsza seria
     std::vector<CompetitionResult> results;
     results.reserve(qualified.size());
@@ -72,8 +71,7 @@ std::vector<CompetitionResult> simulate_competition (
         return a.total_points > b.total_points;
     });
 
-
-    //Druga seria
+    // Druga seria
     size_t final_count = std::min<size_t>(30, results.size());
 
     for (int i = static_cast<int>(final_count) - 1; i >= 0; --i) {
@@ -83,9 +81,7 @@ std::vector<CompetitionResult> simulate_competition (
 
         results[i].jump2_distance = j2.distance;
         results[i].total_points = round_to_tenth(results[i].total_points + j2.total_points);
-
     }
-
 
     std::sort(results.begin(), results.begin() + final_count, [](const CompetitionResult& a, const CompetitionResult& b) {
         return a.total_points > b.total_points;
@@ -98,9 +94,23 @@ std::vector<CompetitionResult> simulate_competition (
         }
     }
 
+    if (summary != nullptr) {
+        summary->hill_name = hill.name;
+        summary->hs = hill.hill_size;
+        summary->top3.clear();
+
+        size_t podium_count = std::min<size_t>(3, results.size());
+        for (size_t i = 0; i < podium_count; ++i) {
+            const auto& r = results[i];
+            const Athlete* a = athlete_map[r.athlete_id];
+            PodiumEntry entry;
+            entry.athlete_name = a->last_name;
+            entry.jump1_dist = r.jump1_distance;
+            entry.jump2_dist = r.jump2_distance;
+            entry.total_points = r.total_points;
+            summary->top3.push_back(entry);
+        }
+    }
+
     return results;
 }
-
-    
-    
-    

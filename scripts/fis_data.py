@@ -206,7 +206,7 @@ def compute_athlete_params(df_hist: pd.DataFrame, df_curr: pd.DataFrame, top_n: 
 
         # Zestaw aktualny: 40% historia + 60% obecny sezon 2026/27
         pts27 = st27["avg_pts"] if st27 else hist_avg_pts * 0.6
-        curr_avg_pts = 0.4 * hist_avg_pts + 0.6 * pts27
+        curr_avg_pts = 0.3 * hist_avg_pts + 0.7 * pts27
         curr_skill = float(np.clip(0.91 + (curr_avg_pts / 75.0) * 0.16, 0.91, 1.07))
 
         curr_records.append({

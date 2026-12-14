@@ -15,5 +15,6 @@ std::vector<SeasonStanding> simulate_season(
     const std::vector<Athlete>& athletes,
     const std::vector<Hill>& hills,
     const std::vector<Competition>& calendar,
-    std::mt19937& rng
+    std::mt19937& rng,
+    std::vector<CompetitionSummary>* sample_log = nullptr
 );
