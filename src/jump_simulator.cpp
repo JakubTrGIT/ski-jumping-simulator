@@ -52,6 +52,7 @@ JumpResult simulate_jump(
     result.wind_points = round_to_decimals(-result.wind_speed * wind_factor, 1);
 
     double gate_shift_m = gate_delta * gate_meters_per_step(hill);
+    result.gate_delta = gate_delta;
     result.gate_points = round_to_decimals(-gate_shift_m * hill.points_per_meter, 1);
 
     double effective_skill = athlete.base_skill + athlete.current_form;
@@ -91,8 +92,10 @@ JumpResult simulate_jump(
         judges[i] = std::clamp(score, 0.0, 20.0);
     }
 
+    result.judge_scores = judges;
     std::sort(judges.begin(), judges.end());
     result.style_points = judges[1] + judges[2] + judges[3];
+
 
     result.total_points = round_to_decimals(
         std::max(0.0, distance_points + result.wind_points + result.gate_points + result.style_points),

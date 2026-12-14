@@ -83,6 +83,7 @@ std::vector<CompetitionResult> simulate_competition(
 
         CompetitionResult res;
         res.athlete_id = a->id;
+        res.jump1 = j1;
         res.jump1_distance = j1.distance;
         res.total_points = j1.total_points;
         results.push_back(res);
@@ -102,6 +103,8 @@ std::vector<CompetitionResult> simulate_competition(
         JumpResult j2 = simulate_jump(*a, hill, current_wind, rng, base_gate_offset_m, round2_gate_delta);
         update_jury_gate(round2_gate_delta, j2.distance, current_wind, base_wind, hill);
 
+        results[i].jump2 = j2;
+        results[i].has_jump2 = true;
         results[i].jump2_distance = j2.distance;
         results[i].total_points = round_to_tenth(results[i].total_points + j2.total_points);
     }
@@ -120,6 +123,7 @@ std::vector<CompetitionResult> simulate_competition(
     if (summary != nullptr) {
         summary->hill_name = hill.name;
         summary->hs = hill.hill_size;
+        summary->base_wind = base_wind;
         summary->top3.clear();
 
         size_t podium_count = std::min<size_t>(3, results.size());

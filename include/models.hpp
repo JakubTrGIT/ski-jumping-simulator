@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <array>
 
 enum class HillType {
     normal,
@@ -48,11 +49,12 @@ struct JumpResult {
     double distance = 0.0;
     double wind_speed = 0.0;
     double wind_points = 0.0;
+    int gate_delta = 0;
     double gate_points = 0.0;
+    std::array<double, 5> judge_scores{};
     double style_points = 0.0;
     double total_points = 0.0;
 };
-
 
 struct PodiumEntry {
     std::string athlete_name;
@@ -65,6 +67,6 @@ struct CompetitionSummary {
     int comp_number = 0;
     std::string hill_name;
     double hs = 0.0;
-    std::vector<PodiumEntry> top3; 
+    double base_wind = 0.0;
+    std::vector<PodiumEntry> top3;
 };
-
