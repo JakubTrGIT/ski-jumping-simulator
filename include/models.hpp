@@ -48,6 +48,7 @@ struct JumpResult {
     double distance = 0.0;
     double wind_speed = 0.0;
     double wind_points = 0.0;
+    double gate_points = 0.0;
     double style_points = 0.0;
     double total_points = 0.0;
 };

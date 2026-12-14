@@ -2,3 +2,4 @@ build/
 *.exe
 .vscode/
 output/
+data/fis_raw_cache.csv

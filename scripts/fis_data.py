@@ -1,6 +1,8 @@
 import re
+import sys
 import time
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -10,6 +12,8 @@ from bs4 import BeautifulSoup
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
+
+CACHE_PATH = Path("data/fis_raw_cache.csv")
 
 FIS_POINTS = {
     1: 100, 2: 80, 3: 60, 4: 50, 5: 45, 6: 40, 7: 36, 8: 32, 9: 29, 10: 26,
@@ -67,8 +71,6 @@ def get_individual_races(event_url: str) -> list[tuple[str, bool]]:
     return races
 
 
-
-
 def parse_race_results(race_url: str, is_flying: bool) -> list[dict]:
     resp = requests.get(race_url, headers=HEADERS, timeout=20)
     resp.raise_for_status()
@@ -84,7 +86,6 @@ def parse_race_results(race_url: str, is_flying: bool) -> list[dict]:
         if not rank_text.isdigit():
             continue
 
-        # Szukamy rocznika (4 cyfry, np. '2002') — przed nim jest nazwisko, po nim kraj
         year_idx = None
         for idx in range(2, min(6, len(strings) - 1)):
             if strings[idx].isdigit() and len(strings[idx]) == 4 and (1970 <= int(strings[idx]) <= 2012):
@@ -126,8 +127,27 @@ def fetch_season(season_code: int) -> pd.DataFrame:
     return pd.DataFrame(all_rows)
 
 
+def load_or_fetch_data(refresh: bool = False) -> pd.DataFrame:
+    if CACHE_PATH.exists() and not refresh:
+        print(f"Wczytywanie danych z lokalnego cache: {CACHE_PATH}")
+        df = pd.read_csv(CACHE_PATH)
+        df["is_flying"] = df["is_flying"].astype(bool)
+        return df
+
+    df_25 = fetch_season(2025)
+    df_26 = fetch_season(2026)
+    df_27 = fetch_season(2027)
+    df_all = pd.concat([df_25, df_26, df_27], ignore_index=True)
+
+    if not df_all.empty:
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        df_all.to_csv(CACHE_PATH, index=False)
+        print(f"Zapisano surowe dane do cache: {CACHE_PATH}")
+
+    return df_all
+
+
 def split_name(full_name: str) -> tuple[str, str]:
-    # FIS zapisuje: "KRAFT Stefan" lub "SUNDAL Kristoffer Eriksen"
     parts = full_name.split()
     last_parts = [p for p in parts if p.isupper()]
     first_parts = [p for p in parts if not p.isupper()]
@@ -142,6 +162,12 @@ def split_name(full_name: str) -> tuple[str, str]:
 
 def compute_athlete_params(df_hist: pd.DataFrame, df_curr: pd.DataFrame, top_n: int = 65):
     def agg_stats(df: pd.DataFrame):
+        if df.empty:
+            return {}
+
+        max_starts = int(df.groupby("full_name").size().max())
+        prior = max(2, round(0.17 * max_starts))
+
         stats = {}
         for name, grp in df.groupby("full_name"):
             avg_pts = grp["points"].sum() / (len(grp) + 5)
@@ -188,37 +214,37 @@ def compute_athlete_params(df_hist: pd.DataFrame, df_curr: pd.DataFrame, top_n: 
         fly_vals = [x["fly_diff"] for x in (st25, st26) if x]
         flying_bonus = float(np.mean(fly_vals)) if fly_vals else 0.0
 
-        # Mapowanie srednich punktow (0..80) -> base_skill (0.91..1.07)
-        hist_skill = float(np.clip(0.91 + (hist_avg_pts / 75.0) * 0.16, 0.91, 1.07))
-        base_style = float(np.clip(17.2 + (hist_skill - 0.91) * 11.0, 17.2, 19.1))
+        hist_skill = float(np.clip(0.925 + (hist_avg_pts / 75.0) * 0.13, 0.925, 1.055))
+        hist_style = float(np.clip(17.2 + (hist_skill - 0.925) * 12.0, 17.2, 19.1))
 
         if st25 or st26:
             hist_records.append({
                 "first_name": first_name,
                 "last_name": last_name,
                 "nation": country,
-                "base_skill": round(hist_skill, 4), 
+                "base_skill": round(hist_skill, 4),
                 "consistency": round(consistency, 4),
-                "base_style": round(base_style, 2),
+                "base_style": round(hist_style, 2),
                 "flying_bonus": round(flying_bonus, 4),
                 "sort_pts": hist_avg_pts,
             })
 
-        # Zestaw aktualny: 40% historia + 60% obecny sezon 2026/27
-        pts27 = st27["avg_pts"] if st27 else hist_avg_pts * 0.6
-        curr_avg_pts = 0.3 * hist_avg_pts + 0.7 * pts27
-        curr_skill = float(np.clip(0.91 + (curr_avg_pts / 75.0) * 0.16, 0.91, 1.07))
+        # Zestaw aktualny: 30% historia + 70% obecny sezon 2026/27 (tylko aktywni)
+        if st27:
+            curr_avg_pts = 0.3 * hist_avg_pts + 0.7 * st27["avg_pts"]
+            curr_skill = float(np.clip(0.925 + (curr_avg_pts / 75.0) * 0.13, 0.925, 1.055))
+            curr_style = float(np.clip(17.2 + (curr_skill - 0.925) * 12.0, 17.2, 19.1))
 
-        curr_records.append({
-            "first_name": first_name,
-            "last_name": last_name,
-            "nation": country,
-            "base_skill": round(curr_skill, 4),
-            "consistency": round(consistency, 4),
-            "base_style": round(base_style, 2),
-            "flying_bonus": round(flying_bonus, 4),
-            "sort_pts": curr_avg_pts,
-        })
+            curr_records.append({
+                "first_name": first_name,
+                "last_name": last_name,
+                "nation": country,
+                "base_skill": round(curr_skill, 4),
+                "consistency": round(consistency, 4),
+                "base_style": round(curr_style, 2),
+                "flying_bonus": round(flying_bonus, 4),
+                "sort_pts": curr_avg_pts,
+            })
 
     def save_top(records, filepath):
         df = pd.DataFrame(records).sort_values("sort_pts", ascending=False).head(top_n)
@@ -232,11 +258,12 @@ def compute_athlete_params(df_hist: pd.DataFrame, df_curr: pd.DataFrame, top_n: 
 
 
 if __name__ == "__main__":
-    df_25 = fetch_season(2025)
-    df_26 = fetch_season(2026)
-    df_27 = fetch_season(2027)
+    refresh = "--refresh" in sys.argv
+    df_all = load_or_fetch_data(refresh=refresh)
 
-    df_hist = pd.concat([df_25, df_26], ignore_index=True)
+    df_hist = df_all[df_all["season"].isin([2025, 2026])]
+    df_27 = df_all[df_all["season"] == 2027]
+
     if df_hist.empty or df_27.empty:
         print("UWAGA: Nie udalo sie pobrac danych — mozliwa zmiana klas HTML na fis-ski.com.")
     else:

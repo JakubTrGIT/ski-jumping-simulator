@@ -4,11 +4,11 @@
 #include <unordered_map>
 
 static void update_forms(std::vector<Athlete>& athletes, std::mt19937& rng) {
-    std::normal_distribution<double> form_noise(0.0, 0.015);
+    std::normal_distribution<double> form_noise(0.0, 0.011);
 
     for (auto& athlete : athletes) {
-        double next_form = 0.90 * athlete.current_form + form_noise(rng);
-        athlete.current_form = std::clamp(next_form, -0.06, 0.06);
+        double next_form = 0.88 * athlete.current_form + form_noise(rng);
+        athlete.current_form = std::clamp(next_form, -0.045, 0.045);
     }
 }
 
