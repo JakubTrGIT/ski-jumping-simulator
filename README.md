@@ -228,3 +228,11 @@ Lp | Zawodnik             | S |   Odl. | Wiatr | Pkt W | Bl | Pkt B | Noty sedzi
 ```
 
 Widać tu działanie mechanizmu belki i kar za styl: po skoku I. Langmo na 244.0 m (4 m za HS) jego noty spadają do 50.5 pkt, a jury obniża belkę (`Bl = -1`, `+5.4 pkt`) kolejnym zawodnikom. Podobnie przy krótkich skokach zawodników, którzy nie dostali się do drugiej serii - noty za styl są niższe.
+
+
+## Dalsze plany na rozwój projektu
+
+- **Turniej Czterech Skoczni (system KO)** - obsługa rywalizacji w parach, 5 Lucky Loserów oraz osobna klasyfikacja sumująca punkty z 4 konkursów,
+- **Indywidualna historia zawodników** - pobieranie pełnych profili startowych skoczków z bazy FIS z uwzględnieniem Pucharu Kontynentalnego, FIS Cup i Letniego Grand Prix (przeliczanych odpowiednią wagą rangi zawodów), co wyeliminuje problem braku danych dla debiutantów w PŚ,
+- **Klasyfikacja PŚ w Lotach Narciarskich** - wyodrębnienie osobnego rankingu dla konkursów na skoczniach mamucich i szacowanie szans na Małą Kryształową Kulę,
+- **Indywidualne parametry homologacji i wiatr 2D** - przypisanie dokładnych przeliczników belki z homologacji FIS do każdej skoczni osobno oraz rozbudowa modelu wiatru o składową boczną.
