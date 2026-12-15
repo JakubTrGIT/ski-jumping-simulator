@@ -146,18 +146,35 @@ Ogranicza to wpływ pojedynczych wyskoków przy małej liczbie występów. Śred
 
 ### Monte Carlo: 1000 sezonów (`--seed 42`)
 
-| Poz. | Historical (`2024/25–2025/26`) | Śr. pkt | Kula % | Top 3 % | Śr. zwyc. | Current (`70% 2026/27 + 30% hist.`) | Śr. pkt | Kula % | Top 3 % | Śr. zwyc. |
-| :---: | :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1 | Domen Prevc | 1831.1 | 87.0% | 98.6% | 10.6 | Stephan Embacher | 1359.0 | 63.3% | 88.5% | 5.7 |
-| 2 | Daniel Tschofenig | 1151.3 | 6.5% | 61.2% | 2.9 | Ryōyū Kobayashi | 897.1 | 9.8% | 41.6% | 2.2 |
-| 3 | Jan Hörl | 1077.6 | 3.3% | 53.6% | 2.5 | Jan Hörl | 824.1 | 5.6% | 30.5% | 1.8 |
-| 4 | Ryōyū Kobayashi | 964.3 | 1.5% | 37.1% | 1.9 | Anže Lanišek | 808.1 | 5.7% | 29.3% | 1.6 |
-| 5 | Anže Lanišek | 879.1 | 1.6% | 27.2% | 1.4 | Marius Lindvik | 746.4 | 3.4% | 21.6% | 1.5 |
-| 6 | Ren Nikaidō | 675.6 | 0.1% | 7.1% | 0.9 | Maximilian Ortner | 733.2 | 3.5% | 21.8% | 1.4 |
-| 7 | Johann A. Forfang | 637.6 | 0.0% | 5.6% | 0.9 | Domen Prevc | 710.9 | 2.1% | 17.9% | 1.7 |
-| 8 | Stefan Kraft | 615.7 | 0.0% | 5.0% | 0.6 | Ren Nikaidō | 676.9 | 2.0% | 13.4% | 1.2 |
-| 9 | Stephan Embacher | 528.1 | 0.0% | 1.5% | 0.5 | Daniel Tschofenig | 628.4 | 1.4% | 11.3% | 1.0 |
-| 10 | Philipp Raimund | 473.8 | 0.0% | 0.9% | 0.4 | Raffael Zimmermann | 611.7 | 1.3% | 9.0% | 1.1 |
+**Wariant `historical` (70% sezon 2025/26 + 30% sezon 2024/25)**
+
+| Poz. | Zawodnik | Śr. pkt | Kula % | Top 3 % | Śr. zwyc. |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 1 | Domen Prevc | 1831.1 | 87.0% | 98.6% | 10.6 |
+| 2 | Daniel Tschofenig | 1151.3 | 6.5% | 61.2% | 2.9 |
+| 3 | Jan Hörl | 1077.6 | 3.3% | 53.6% | 2.5 |
+| 4 | Ryōyū Kobayashi | 964.3 | 1.5% | 37.1% | 1.9 |
+| 5 | Anže Lanišek | 879.1 | 1.6% | 27.2% | 1.4 |
+| 6 | Ren Nikaidō | 675.6 | 0.1% | 7.1% | 0.9 |
+| 7 | Johann A. Forfang | 637.6 | 0.0% | 5.6% | 0.9 |
+| 8 | Stefan Kraft | 615.7 | 0.0% | 5.0% | 0.6 |
+| 9 | Stephan Embacher | 528.1 | 0.0% | 1.5% | 0.5 |
+| 10 | Philipp Raimund | 473.8 | 0.0% | 0.9% | 0.4 |
+
+**Wariant `current` (70% sezon 2026/27 + 30% baza historyczna)**
+
+| Poz. | Zawodnik | Śr. pkt | Kula % | Top 3 % | Śr. zwyc. |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 1 | Stephan Embacher | 1359.0 | 63.3% | 88.5% | 5.7 |
+| 2 | Ryōyū Kobayashi | 897.1 | 9.8% | 41.6% | 2.2 |
+| 3 | Jan Hörl | 824.1 | 5.6% | 30.5% | 1.8 |
+| 4 | Anže Lanišek | 808.1 | 5.7% | 29.3% | 1.6 |
+| 5 | Marius Lindvik | 746.4 | 3.4% | 21.6% | 1.5 |
+| 6 | Maximilian Ortner | 733.2 | 3.5% | 21.8% | 1.4 |
+| 7 | Domen Prevc | 710.9 | 2.1% | 17.9% | 1.7 |
+| 8 | Ren Nikaidō | 676.9 | 2.0% | 13.4% | 1.2 |
+| 9 | Daniel Tschofenig | 628.4 | 1.4% | 11.3% | 1.0 |
+| 10 | Raffael Zimmermann | 611.7 | 1.3% | 9.0% | 1.1 |
 
 W wariancie historycznym wyraźnie dominuje Domen Prevc (87% szans na Kulę po sezonie 2025/26). Po dołożeniu danych z obecnej zimy (70% wagi) na prowadzenie wychodzi Stephan Embacher (63.3%), a stawka za jego plecami robi się znacznie ciaśniejsza – wynika to częściowo z wyrównanego początku sezonu, a częściowo z wygładzania `+5`, które na mniejszej próbie konkursów mocniej spłaszcza różnice w `base_skill`. Próbna symulacja dla `100 000` sezonów potwierdziła zbieżność wyników (kolejność TOP 14 bez zmian, różnice w szansach na Kulę poniżej 0,5 p.p.).
 
