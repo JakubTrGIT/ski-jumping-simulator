@@ -116,16 +116,16 @@ Wartość jest przycinana do $[-2{,}5,\ 2{,}5]\ \text{m/s}$. Rekompensata punkto
 **Forma w sezonie – AR(1)**  
 Każdy zawodnik zaczyna sezon z $f_0 = 0$. Po każdym konkursie forma aktualizuje się według wzoru:
 
-$$f_{t+1} = \operatorname{clamp}\big(0{,}88 \cdot f_t + \eta_t,\ -0{,}045,\ 0{,}045\big), \quad \eta_t \sim \mathcal{N}(0,\ 0{,}011^2)$$
+$$f_{t+1} = \text{clamp}\big(0{,}88 \cdot f_t + \eta_t,\ -0{,}045,\ 0{,}045\big), \quad \eta_t \sim \mathcal{N}(0,\ 0{,}011^2)$$
 
 Stacjonarne odchylenie standardowe wynosi ok. $0{,}023$, co pozwala odtworzyć kilkukonkursowe serie lepszej lub słabszej dyspozycji bez rozbijania realizmu klasyfikacji generalnej.
 
 **Odległość, belka i styl**  
 Punkt odniesienia na skoczni to $D_{\text{ref}} = K + \alpha (HS - K)$ ($\alpha = 0{,}35$ dla NH/LH, $0{,}55$ dla FH). Odległość skoku wyznaczana jest jako:
 
-$$D = D_{\text{ref}} \cdot S + \Delta D_{\text{wind}} + \Delta D_{\text{base\_gate}} + \Delta D_{\text{jury\_gate}}$$
+$$D = D_{\text{ref}} \cdot S + \Delta D_{\text{wind}} + \Delta D_{\text{base gate}} + \Delta D_{\text{jury gate}}$$
 
-gdzie $S \sim \mathcal{N}(\text{base\_skill} + f_t + \text{flying\_bonus},\ \text{consistency}^2)$. Belka bazowa kompensuje 85% wpływu wiatru bazowego (limit $\pm 12\%\ HS$, zero punktów rekompensaty). W trakcie serii jury może obniżyć rozbieg do 4 stopni po przekroczeniu $98{,}5\%\ HS$ i podnieść go z powrotem przy osłabieniu wiatru. Lądowanie przed punktem K lub za HS obniża noty za styl.
+gdzie $S \sim \mathcal{N}(\text{base skill} + f_t + \text{flying bonus},\ \text{consistency}^2)$. Belka bazowa kompensuje 85% wpływu wiatru bazowego (limit $\pm 12\%$ HS, zero punktów rekompensaty). W trakcie serii jury może obniżyć rozbieg do 4 stopni po przekroczeniu $98{,}5\%$ HS i podnieść go z powrotem przy osłabieniu wiatru. Lądowanie przed punktem K lub za HS obniża noty za styl.
 
 **Uproszczenia**
 - Przeliczniki za zmianę belki w trakcie serii są uśrednione dla kategorii skoczni (`1,8 m` na normalnej, `2,3 m` na dużej, `4,5 m` na mamuciej), zamiast indywidualnych wartości z homologacji każdego obiektu.
@@ -184,6 +184,30 @@ Lp | Zawodnik             | S |   Odl. | Wiatr | Pkt W | Bl | Pkt B | Noty sedzi
  5 | C. Aigner        AUT | 1 | 215.0m | +0.51 |  -7.3 | -1 |  +5.4 | 17.5 17.5 17.5 17.5 18.0 | 52.5 | 188.6 | 384.3 |  45
    |                      | 2 | 217.0m | +0.18 |  -2.6 | -1 |  +5.4 | 17.0 17.5 17.5 17.5 17.5 | 52.5 | 195.7 |       |
 ===========================================================================================================================
+...
+---------------------------------------------------------------------------------------------------------------------------
+28 | P. Zyla          POL | 1 | 194.0m | -0.12 |  +2.6 | -1 |  +5.4 | 17.5 18.0 17.5 16.5 16.0 | 51.5 | 172.3 | 342.2 |   3
+   |                      | 2 | 201.0m | +0.23 |  -3.3 |  0 |  +0.0 | 17.0 17.5 18.0 17.0 17.5 | 52.0 | 169.9 |       |    
+---------------------------------------------------------------------------------------------------------------------------
+29 | I. Mizernykh     KAZ | 1 | 202.5m | +0.14 |  -2.0 | -1 |  +5.4 | 18.0 17.0 18.0 17.0 17.5 | 52.5 | 178.9 | 339.6 |   2
+   |                      | 2 | 193.5m | +0.21 |  -3.0 |  0 |  +0.0 | 17.0 15.5 17.5 17.0 17.5 | 51.5 | 160.7 |       |    
+---------------------------------------------------------------------------------------------------------------------------
+30 | P. Paschke       GER | 1 | 193.0m | -0.62 | +13.4 |  0 |  +0.0 | 16.0 17.0 16.0 16.5 17.0 | 49.5 | 174.5 | 327.7 |   1
+   |                      | 2 | 188.0m | +0.13 |  -1.9 |  0 |  +0.0 | 16.5 17.0 16.5 16.5 16.0 | 49.5 | 153.2 |       |    
+---------------------------------------------------------------------------------------------------------------------------
+----------------------------------------- POZA SERIA FINALOWA (31-40) -----------------------------------------
+31 | T. Frantz        USA | 1 | 192.0m | -0.28 |  +6.0 | -1 |  +5.4 | 17.0 16.5 17.5 16.5 16.5 | 50.0 | 171.8 | 171.8 |   -
+32 | A. Gundersrud    NOR | 1 | 198.0m | -0.09 |  +1.9 |  0 |  +0.0 | 17.0 17.0 17.5 17.0 18.0 | 51.5 | 171.0 | 171.0 |   -
+33 | J. Chervet       FRA | 1 | 192.5m | -0.15 |  +3.2 | -1 |  +5.4 | 17.0 16.5 16.5 17.0 16.5 | 50.0 | 169.6 | 169.6 |   -
+34 | R. Imhof         SUI | 1 | 197.5m | -0.03 |  +0.6 |  0 |  +0.0 | 17.5 18.0 17.0 17.5 17.0 | 52.0 | 169.6 | 169.6 |   -
+35 | V. Zografski     BUL | 1 | 196.5m | +0.31 |  -4.5 | -1 |  +5.4 | 16.5 18.0 17.0 17.0 17.5 | 51.5 | 168.2 | 168.2 |   -
+36 | P. Wasek         POL | 1 | 196.5m | +0.35 |  -5.0 | -1 |  +5.4 | 16.5 17.5 17.0 17.0 17.5 | 51.5 | 167.7 | 167.7 |   -
+37 | M. Kot           POL | 1 | 190.0m | -0.11 |  +2.4 | -1 |  +5.4 | 16.5 16.5 17.0 16.0 16.0 | 49.0 | 164.8 | 164.8 |   -
+38 | E. Nousiainen    FIN | 1 | 191.5m | +0.22 |  -3.2 | -1 |  +5.4 | 16.5 16.5 17.0 16.5 16.0 | 49.5 | 161.5 | 161.5 |   -
+39 | M. Ortner        AUT | 1 | 185.0m | -0.35 |  +7.6 |  0 |  +0.0 | 16.5 16.5 17.0 16.0 16.5 | 49.5 | 159.1 | 159.1 |   -
+40 | K. Vagul         EST | 1 | 177.0m | -0.22 |  +4.8 | -1 |  +5.4 | 15.0 15.5 15.5 15.0 15.5 | 46.0 | 148.6 | 148.6 |   -
+===========================================================================================================================
+
 ```
 
-Widać tu działanie mechanizmu belki i kar za styl: po skoku I. Langmo na 244.0 m (4 m za HS) jego noty spadają do 50.5 pkt, a jury obniża belkę (`Bl = -1`, `+5.4 pkt`) kolejnym zawodnikom.
+Widać tu działanie mechanizmu belki i kar za styl: po skoku I. Langmo na 244.0 m (4 m za HS) jego noty spadają do 50.5 pkt, a jury obniża belkę (`Bl = -1`, `+5.4 pkt`) kolejnym zawodnikom. Podobnie przy krótkich skokach zawodników, którzy nie dostali się do drugiej serii - noty za styl są niższe.
